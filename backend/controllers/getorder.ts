@@ -1,0 +1,49 @@
+import express from "express";
+import jwt from "jsonwebtoken";
+import { orders } from "../models/orders.ts";
+
+async function getorder(req: express.Request, res: express.Response): Promise<void> {
+  try {
+    const token = req.cookies.authToken;
+    if (!token) {
+      res.status(401).json({ success: false, message: "Please sign in to view your orders." });
+      return;
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
+    if (typeof decoded === "string" || typeof decoded.email !== "string") {
+      res.status(401).json({ success: false, message: "Invalid authentication token." });
+      return;
+    }
+
+    const userOrders = await orders.find({ email: decoded.email }).sort({ placedAt: -1 }).lean();
+    res.json({
+      success: true,
+      orders: userOrders.map((order) => ({
+        _id: order._id.toString(),
+        restaurant: order.restaurant,
+        username: order.username,
+        phonenumber: order.phonenumber,
+        image: order.image,
+        placedAt: order.placedAt,
+        status: order.status,
+        items: order.items,
+        subtotal: order.subtotal,
+        deliveryFee: order.deliveryFee,
+        platformFee: order.platformFee,
+        tax: order.tax,
+        total: order.total,
+        paymentMethod: order.paymentMethod,
+        deliveryAddress: order.deliveryAddress,
+      })),
+    });
+  } catch (error: unknown) {
+    if (error instanceof jwt.JsonWebTokenError) {
+      res.status(401).json({ success: false, message: "Invalid or expired authentication token." });
+      return;
+    }
+    res.status(500).json({ success: false, message: "Unable to load your orders." });
+  }
+}
+
+export default getorder;
