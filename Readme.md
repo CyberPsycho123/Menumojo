@@ -4,12 +4,12 @@ MenuMojo is a food discovery and ordering project made up of four apps: a custom
 
 ## Apps
 
-| Folder | Purpose | Local URL |
+| Folder | Purpose |
 | --- | --- | --- |
-| `frontend/` | Customer-facing site for discovering restaurants and dishes, placing and viewing orders, managing a profile, and leaving reviews. | http://localhost:3000 |
-| `restaurants/` | Restaurant owner signup and dashboard for menu items, orders, delivery staff, reviews, and restaurant settings. | http://localhost:4000 |
-| `delivery/` | Delivery-person sign-in and order dashboard, including delivery verification. | http://localhost:7000 |
-| `backend/` | Express API for accounts, restaurants, menu items, orders, reviews, and delivery operations. | http://localhost:5000 |
+| `frontend/` | Customer-facing site for discovering restaurants and dishes, placing and viewing orders, managing a profile, and leaving reviews. |
+| `restaurants/` | Restaurant owner signup and dashboard for menu items, orders, delivery staff, reviews, and restaurant settings. |
+| `delivery/` | Delivery-person sign-in and order dashboard, including delivery verification. |
+| `backend/` | Express API for accounts, restaurants, menu items, orders, reviews, and delivery operations. |
 
 ## Main technologies
 
