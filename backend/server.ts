@@ -14,6 +14,7 @@ import path from "node:path";
 import deliveryAuth from "./routes/deliveryauth.ts";
 import { fileURLToPath } from "node:url";
 import cluster from "node:cluster";
+import health from "./routes/health.ts";
 import { availableParallelism } from "node:os";
 
 
@@ -63,6 +64,7 @@ app.use("/userauth",useAuthRoutes);
 app.use("/ownerauth", ownerAuth);
 app.use("/deliveryauth", deliveryAuth);
 app.use("/", delivery);
+app.use("/", health);
 app.use("/",order);
 app.use("/", review);
 app.use("/", restaurant);
